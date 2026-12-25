@@ -1,0 +1,6 @@
+{
+  "name": "WinPulse Monitor & Configurator",
+  "description": "Windows 11 Fluent Design real-time process monitor, live hardware telemetry, safe system configurator with rollback snapshots, Visual Studio .sln architecture generator, and AI Architect.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

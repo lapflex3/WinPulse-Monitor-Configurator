@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Fluent 2 Light Tokens */
+    --wp-canvas: #f2f4f7;
+    --wp-surface: rgba(255, 255, 255, 0.78);
+    --wp-surface-solid: #ffffff;
+    --wp-surface-alt: rgba(244, 246, 249, 0.72);
+    --wp-surface-hover: rgba(15, 23, 42, 0.045);
+    --wp-surface-active: rgba(0, 103, 192, 0.09);
+    --wp-border: rgba(15, 23, 42, 0.09);
+    --wp-border-strong: rgba(15, 23, 42, 0.16);
+    --wp-ink: #111827;
+    --wp-ink-muted: #4b5563;
+    --wp-ink-subtle: #6b7280;
+    --wp-accent: #0067c0;
+    --wp-accent-hover: #005ba9;
+    --wp-accent-ink: #ffffff;
+    --wp-nominal: #15803d;
+    --wp-warning: #b45309;
+    --wp-alert: #b91c1c;
+    --wp-grid-line: rgba(15, 23, 42, 0.06);
+  }
+
+  .dark {
+    /* Fluent 2 Dark Tokens */
+    --wp-canvas: #121417;
+    --wp-surface: rgba(30, 33, 39, 0.76);
+    --wp-surface-solid: #1f2228;
+    --wp-surface-alt: rgba(22, 24, 29, 0.72);
+    --wp-surface-hover: rgba(255, 255, 255, 0.055);
+    --wp-surface-active: rgba(96, 205, 255, 0.12);
+    --wp-border: rgba(255, 255, 255, 0.09);
+    --wp-border-strong: rgba(255, 255, 255, 0.16);
+    --wp-ink: #f3f4f6;
+    --wp-ink-muted: #a1a8b3;
+    --wp-ink-subtle: #7e8794;
+    --wp-accent: #60cdff;
+    --wp-accent-hover: #7ad7ff;
+    --wp-accent-ink: #0b1926;
+    --wp-nominal: #4ade80;
+    --wp-warning: #fbbf24;
+    --wp-alert: #f87171;
+    --wp-grid-line: rgba(255, 255, 255, 0.06);
+  }
+
+  html, body, #root {
+    height: 100%;
+    font-family: var(--font-body);
+    background-color: var(--wp-canvas);
+    color: var(--wp-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, code, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+.mica-surface {
+  background-color: var(--wp-surface);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+}
+
+.acrylic-surface {
+  background-color: var(--wp-surface-alt);
+  backdrop-filter: blur(42px) saturate(180%);
+  -webkit-backdrop-filter: blur(42px) saturate(180%);
+}
+
+.solid-surface {
+  background-color: var(--wp-surface-solid);
+}
+
+/* Clean custom scrollbars styled like Windows 11 overlay bars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--wp-border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wp-ink-subtle);
+}
+
+/* Smooth reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
